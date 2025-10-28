@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EnrollController;
 use App\Http\Controllers\FrontController;
 use App\Http\Controllers\StudentController;
@@ -30,6 +31,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('courses', 'create');
         Route::post('courses/{id}', 'update');
         Route::delete('courses/{id}', 'delete');
+    });
+
+    Route::middleware('admin')->controller(DashboardController::class)->group(function () {
+        Route::get('dashboard', 'dashboard');
     });
 
     Route::middleware('admin')->controller(StudentController::class)->group(function () {
